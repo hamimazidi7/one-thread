@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Thread</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #030407;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: Tahoma, sans-serif;
+        }
+
+        .scene {
+            width: min(95vw, 850px);
+        }
+
+        svg {
+            width: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        .drawing {
+            opacity: 0;
+        }
+
+        .drawing.active {
+            opacity: 1;
+        }
+
+        .thread {
+            fill: none;
+            stroke: var(--thread-color);
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 5px var(--thread-color));
+        }
+
+        .h {
+            --thread-color: #f5eee7;
+        }
+
+        .eye {
+            --thread-color: #c99b70;
+        }
+
+        .lily {
+            --thread-color: #78aefc;
+        }
+
+        .infinity {
+            --thread-color: #f1e2d0;
+        }
+
+        .petal {
+            fill: rgba(65, 133, 255, .08);
+            stroke: #78aefc;
+            stroke-width: 1.8;
+            filter: drop-shadow(0 0 7px #367cff);
+        }
+
+        .caption {
+            min-height: 45px;
+            padding: 12px;
+            text-align: center;
+            font-size: clamp(14px, 2.7vw, 19px);
+            letter-spacing: .5px;
+            opacity: 0;
+            transition: opacity 1s ease;
+            color: #e9e0d5;
+            text-shadow: 0 0 12px rgba(255, 255, 255, .25);
+        }
+
+        .caption.show {
+            opacity: 1;
+        }
+
+        .caption.blue {
+            color: #86b9ff;
+            text-shadow: 0 0 14px rgba(75, 145, 255, .6);
+        }
+
+        #signature {
+            opacity: 0;
+            transition: opacity 2s ease;
+        }
+
+        #signature text {
+            filter: url(#glow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="scene">
+
+        <svg viewBox="0 0 900 560">
+
+            <defs>
+                <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                </filter>
+            </defs>
+
+            <!-- H -->
+            <g id="h" class="drawing h">
+
+                <path class="thread" d="
+        M 350 170
+        C 350 150 370 150 370 170
+        L 370 390
+        C 370 410 350 410 350 390
+        M 350 280
+        C 350 265 370 265 370 280
+        L 530 280
+        C 550 280 550 265 550 250
+        L 550 170
+        C 550 150 570 150 570 170
+        L 570 390
+        C 570 410 550 410 550 390
+    " />
+
+            </g>
+
+
+            <!-- EYE -->
+            <g id="eye" class="drawing eye">
+
+                <!-- Eye outline -->
+                <path class="thread" d="
+        M 220 280
+        C 280 190 390 155 450 155
+        C 530 155 630 205 680 280
+        C 620 355 535 400 450 400
+        C 360 400 270 350 220 280
+    " />
+
+                <!-- Upper eyelid -->
+                <path class="thread" d="
+        M 245 275
+        C 310 210 390 185 450 185
+        C 530 185 600 220 655 275
+    " />
+
+                <!-- Iris -->
+                <path class="thread" d="
+        M 390 280
+        C 390 220 420 195 450 195
+        C 485 195 515 230 515 280
+        C 515 330 485 360 450 360
+        C 415 360 390 330 390 280
+    " />
+
+                <!-- Pupil -->
+                <path class="thread" d="
+        M 425 280
+        C 425 255 435 240 450 240
+        C 465 240 475 255 475 280
+        C 475 305 465 320 450 320
+        C 435 320 425 305 425 280
+    " />
+
+                <!-- Eyelashes -->
+                <path class="thread" d="
+        M 275 235 L 245 195
+        M 325 205 L 305 160
+        M 385 180 L 375 135
+        M 450 165 L 450 120
+        M 515 180 L 530 135
+        M 575 205 L 600 165
+        M 625 235 L 660 200
+    " />
+
+                <!-- Eye highlights -->
+                <path class="thread" d="
+        M 430 255 Q 440 240 452 250
+        M 465 300 Q 470 310 460 315
+    " />
+
+            </g>
+
+
+            <!-- BLUE LILY -->
+            <g id="lily" class="drawing lily">
+
+                <!-- Petals -->
+                <path class="petal" d="
+        M 450 300
+        C 390 245 345 180 390 115
+        C 430 145 450 220 450 300 Z
+    " />
+
+                <path class="petal" d="
+        M 450 300
+        C 470 220 510 150 570 145
+        C 580 215 515 270 450 300 Z
+    " />
+
+                <path class="petal" d="
+        M 450 300
+        C 520 270 605 260 630 315
+        C 575 360 500 335 450 300 Z
+    " />
+
+                <path class="petal" d="
+        M 450 300
+        C 500 355 530 425 485 470
+        C 440 430 435 360 450 300 Z
+    " />
+
+                <path class="petal" d="
+        M 450 300
+        C 395 365 330 405 280 365
+        C 315 305 390 285 450 300 Z
+    " />
+
+                <path class="petal" d="
+        M 450 300
+        C 395 280 335 235 345 175
+        C 405 190 435 245 450 300 Z
+    " />
+
+                <!-- Petal veins -->
+                <path class="thread" d="
+        M 450 300 Q 430 200 390 115
+        M 450 300 Q 490 205 570 145
+        M 450 300 Q 550 300 630 315
+        M 450 300 Q 470 390 485 470
+        M 450 300 Q 360 330 280 365
+    " />
+
+                <!-- Stamens -->
+                <path class="thread" d="
+        M 450 300 Q 430 250 410 230
+        M 450 300 Q 450 240 455 215
+        M 450 300 Q 475 250 500 230
+        M 450 300 Q 490 290 520 285
+    " />
+
+                <circle cx="410" cy="230" r="5" fill="#a9cfff" />
+                <circle cx="455" cy="215" r="5" fill="#a9cfff" />
+                <circle cx="500" cy="230" r="5" fill="#a9cfff" />
+                <circle cx="520" cy="285" r="5" fill="#a9cfff" />
+
+            </g>
+
+
+            <!-- INFINITY -->
+            <g id="infinity" class="drawing infinity">
+
+                <path class="thread" d="
+        M 450 280
+        C 390 190 300 185 270 255
+        C 230 350 350 410 450 280
+        C 550 150 670 210 630 300
+        C 590 390 500 370 450 280
+    " />
+
+            </g>
+
+
+            <!-- Small H signature under infinity -->
+            <g id="signature">
+
+                <text x="450" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="27"
+                    font-weight="normal" fill="#f5eee7" opacity="0.95">
+                    H
+                </text>
+
+            </g>
+
+        </svg>
+
+    </div>
+
+
+    <div id="caption" class="caption"></div>
+
+
+    <script>
+
+        const caption = document.getElementById("caption");
+
+        const scenes = [
+
+            {
+                id: "h",
+                text: "It starts with H.",
+                color: ""
+            },
+
+            {
+                id: "eye",
+                text: "Her eyes are honey-brown.",
+                color: ""
+            },
+
+            {
+                id: "lily",
+                text: "She feels like a blue lily.",
+                color: "blue"
+            },
+
+            {
+                id: "infinity",
+                text: "Forever.",
+                color: ""
+            }
+
+        ];
+
+
+        const wait = ms =>
+            new Promise(resolve => setTimeout(resolve, ms));
+
+
+        function getPaths(group) {
+            return [...group.querySelectorAll("path")];
+        }
+
+
+        function preparePath(path) {
+
+            const length = path.getTotalLength();
+
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+
+        }
+
+
+        async function drawPath(path, duration = 1200) {
+
+            const length = path.getTotalLength();
+
+            path.style.transition = "none";
+            path.style.strokeDasharray = length;
+            path.style.strokeDashoffset = length;
+
+            path.getBoundingClientRect();
+
+            path.style.transition =
+                `stroke-dashoffset ${duration}ms linear`;
+
+            path.style.strokeDashoffset = 0;
+
+            await wait(duration);
+
+        }
+
+
+        async function erasePath(path, duration = 650) {
+
+            const length = path.getTotalLength();
+
+            path.style.transition =
+                `stroke-dashoffset ${duration}ms ease-in`;
+
+            path.style.strokeDashoffset = length;
+
+            await wait(duration);
+
+        }
+
+
+        async function drawScene(scene, index) {
+
+            const group = document.getElementById(scene.id);
+            const paths = getPaths(group);
+
+            group.classList.add("active");
+
+            caption.className = "caption";
+            caption.textContent = scene.text;
+
+            if (scene.color) {
+                caption.classList.add(scene.color);
+            }
+
+            if (scene.text) {
+                await wait(250);
+                caption.classList.add("show");
+            }
+
+            // Draw the independent shape
+            for (const path of paths) {
+
+                await drawPath(path, 1100);
+                await wait(100);
+
+            }
+
+            // Final infinity and signature
+            if (index === scenes.length - 1) {
+
+                await wait(1800);
+
+                const signature =
+                    document.getElementById("signature");
+
+                signature.style.opacity = "0.9";
+
+                await wait(2000);
+
+                return;
+
+            }
+
+            // Keep the drawing visible briefly
+            await wait(2200);
+
+            caption.classList.remove("show");
+
+            // Retract the thread
+            for (const path of [...paths].reverse()) {
+
+                await erasePath(path);
+
+            }
+
+            group.classList.remove("active");
+
+            await wait(700);
+
+        }
+
+
+        async function startStory() {
+
+            for (let i = 0; i < scenes.length; i++) {
+
+                await drawScene(scenes[i], i);
+
+                await wait(500);
+
+            }
+
+        }
+
+
+        window.addEventListener("load", () => {
+
+            document.querySelectorAll(".thread").forEach(preparePath);
+
+            startStory();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
